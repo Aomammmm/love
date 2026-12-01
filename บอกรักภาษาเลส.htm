@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ถึงพี่คนสวย... จากหมาเด็ก 🐶💖</title>
+    <style>
+         :root {
+            --bg-1: #ffe4f1;
+            --bg-2: #fff0f7;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --pink: #ff4d94;
+            --pink-dark: #e02e76;
+            --text: #3b1c2d;
+            --muted: #7d5268;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            min-height: 100vh;
+            font-family: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 28px 22px;
+            box-shadow: 0 20px 50px rgba(255, 77, 148, 0.18);
+            border: 2px solid #ffc2dc;
+            text-align: center;
+            position: relative;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #ffe0ee;
+            color: var(--pink-dark);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+        
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            border: 1.5px solid #ffb3d4;
+            background: #fff;
+            color: var(--pink-dark);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--pink);
+            color: #fff;
+            border-color: var(--pink);
+        }
+        
+        .showcase {
+            background: #fff7fb;
+            border: 1.5px dashed #ff9ec7;
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .stickers {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        
+        .sticker-box {
+            width: 145px;
+            height: 145px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 3px solid #fff;
+            box-shadow: 0 8px 20px rgba(255, 77, 148, 0.16);
+            background: #ffe6f2;
+            transition: transform 0.25s ease;
+        }
+        
+        .sticker-box:hover {
+            transform: scale(1.04) rotate(-1deg);
+        }
+        
+        .sticker-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .message-box {
+            white-space: pre-line;
+            line-height: 1.75;
+            font-size: 1.02rem;
+            color: var(--text);
+            text-align: left;
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(255, 77, 148, 0.06);
+        }
+        
+        .actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            min-height: 52px;
+            position: relative;
+        }
+        
+        .btn-yes {
+            background: linear-gradient(135deg, #ff5ca0, #e02e76);
+            color: #fff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(224, 46, 118, 0.28);
+            transition: transform 0.15s ease;
+        }
+        
+        .btn-yes:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-no {
+            background: #f3e8ee;
+            color: var(--muted);
+            border: 1.5px solid #e2c8d6;
+            padding: 12px 20px;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-copy {
+            margin-top: 14px;
+            background: transparent;
+            color: var(--pink-dark);
+            border: 1.5px solid #ff9ec7;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .btn-copy:hover {
+            background: #ffeaf3;
+        }
+        
+        .accepted-banner {
+            display: none;
+            margin-top: 16px;
+            background: #ffe3f0;
+            border: 2px solid #ff66a6;
+            border-radius: 18px;
+            padding: 16px;
+            color: var(--pink-dark);
+            font-weight: 700;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="card">
+        <div class="badge">🐶 หมาเด็กขออนุญาตพี่คนสวย 💕</div>
+        <h1>เป็นแฟนกับหนูนะครับคนดี</h1>
+        <p class="subtitle">เลือกฟีลคำอ้อนได้เลย แล้วกดปุ่มข้างล่างสิ~</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-mode="heart">💖 ยื่นหัวใจ</button>
+            <button class="tab-btn" data-mode="flower">🌹 เขินถือดอกไม้</button>
+            <button class="tab-btn" data-mode="both">🥰 รวมพลังอ้อน</button>
+        </div>
+
+        <section class="showcase">
+            <div class="stickers" id="stickerContainer">
+                <div class="sticker-box" id="boxHeart">
+                    <img id="imgHeart" src="IMG_3658.jpeg" alt="การ์ตูนยื่นหัวใจดวงโต" />
+                </div>
+                <div class="sticker-box" id="boxFlower">
+                    <img id="imgFlower" src="IMG_3615.jpeg" alt="กระต่ายเขินถือดอกไม้" />
+                </div>
+            </div>
+
+            <div class="message-box" id="messageText"></div>
+            <button class="btn-copy" id="copyBtn">📋 คัดลอกข้อความนี้</button>
+        </section>
+
+        <div class="actions" id="actionsArea">
+            <button class="btn-yes" id="yesBtn">ตกลง เป็นแฟนกัน! 💗</button>
+            <button class="btn-no" id="noBtn">ขอคิดดูก่อนนะ</button>
+        </div>
+
+        <div class="accepted-banner" id="acceptedBanner">
+            เย้!! พี่คนสวยตกลงแล้ว 🎉🐶<br /> หมาเด็กตัวนี้จะคอยโอ๋ คอยซัพพอร์ต และรักพี่คนเดียวเลยนะ 💖
+        </div>
+    </main>
+
+    <script>
+        const presets = {
+            heart: {
+                showHeart: true,
+                showFlower: false,
+                text: `พี่คนสวยครับ… หนูยื่นหัวใจดวงโตที่สุดเท่าที่มีให้พี่แล้วนะ 💖
+ค่อยๆ ดื่มด่ำความน่ารักของหนูไปทีละวันก็ได้ แต่หนูอยากดูแลพี่ในฐานะ 'แฟน' แล้วอ่ะครับ 🥺
+ยอมให้หมาเด็กตัวนี้เป็นแฟนพี่คนสวยได้หรือยังครับ? 🐶✨`
+            },
+            flower: {
+                showHeart: false,
+                showFlower: true,
+                text: `เขินจนหน้าแดงไปหมดแล้ว! 🌹🐰
+ดอกไม้สู้ความสวยของพี่ไม่ได้หรอก แต่ความรักของหนูที่มีให้พี่อ่ะ…ชนะทุกคนแน่ๆ
+เลิกเป็นแค่พี่สาวคนโปรด แล้วมาเป็น 'แฟน' ของหมาเด็กตัวนี้ได้มั้ยครับ? หนูสัญญาว่าจะโอ๋ๆ และรักพี่คนเดียวเลย!`
+            },
+            both: {
+                showHeart: true,
+                showFlower: true,
+                text: `ทั้งหัวใจดวงนี้ 💗 ทั้งดอกไม้ช่อนี้ 💐 หนูตั้งใจเอามาขอมือพี่คนสวยเลยนะ!
+รู้แหละว่าหนูซนเหมือนหมาเด็ก 🐶 แต่เรื่องรักพี่ หนูจริงจังที่สุดในโลกเลย
+เป็นแฟนกับหนูนะครับพี่คนสวยคนดี! 🥰✨`
+            }
+        };
+
+        const noPhrases = [
+            "ขอคิดดูก่อนนะ",
+            "หมาเด็กงอแงแล้วนะ 🥺",
+            "ไม่ให้หนีหรอก กดตกลงเถอะ!",
+            "พี่คนสวยใจร้ายกับหมาเด็กอ่ะ 🐶💔",
+            "งั้นกดปุ่มสีชมพูแทนนะคนดี 💖"
+        ];
+
+        let noCount = 0;
+
+        const tabButtons = document.querySelectorAll(".tab-btn");
+        const boxHeart = document.getElementById("boxHeart");
+        const boxFlower = document.getElementById("boxFlower");
+        const messageText = document.getElementById("messageText");
+        const copyBtn = document.getElementById("copyBtn");
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const acceptedBanner = document.getElementById("acceptedBanner");
+
+        function applyMode(mode) {
+            const data = presets[mode];
+            boxHeart.style.display = data.showHeart ? "block" : "none";
+            boxFlower.style.display = data.showFlower ? "block" : "none";
+            messageText.textContent = data.text;
+            copyBtn.textContent = "📋 คัดลอกข้อความนี้";
+        }
+
+        tabButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                tabButtons.forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                applyMode(btn.dataset.mode);
+            });
+        });
+
+        copyBtn.addEventListener("click", async() => {
+            try {
+                await navigator.clipboard.writeText(messageText.textContent);
+                copyBtn.textContent = "✅ คัดลอกแล้ว ส่งให้พี่ได้เลย!";
+            } catch {
+                copyBtn.textContent = "ลองลากคลุมข้อความแล้วกดคัดลอกนะ";
+            }
+        });
+
+        noBtn.addEventListener("click", () => {
+            noCount++;
+            noBtn.textContent = noPhrases[noCount % noPhrases.length];
+            const randomX = (Math.random() - 0.5) * 90;
+            const randomY = (Math.random() - 0.5) * 40;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+            const currentScale = 1 + Math.min(noCount * 0.08, 0.35);
+            yesBtn.style.transform = `scale(${currentScale})`;
+        });
+
+        yesBtn.addEventListener("click", () => {
+            acceptedBanner.style.display = "block";
+            noBtn.style.display = "none";
+            yesBtn.textContent = "รักพี่คนสวยที่สุดเลย! 💞";
+            yesBtn.style.transform = "scale(1.05)";
+        });
+
+        // ตั้งค่าเริ่มต้นเป็นโหมดรวมพลังอ้อน
+        applyMode("both");
+        tabButtons.forEach((b) => b.classList.toggle("active", b.dataset.mode === "both"));
+    </script>
+</body>
+
+</html>
